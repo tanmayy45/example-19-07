@@ -1,6 +1,10 @@
 const chatWindow = document.getElementById("chat-window");
 const chatForm = document.getElementById("chat-form");
 const chatInput = document.getElementById("chat-input");
+const themeToggle = document.getElementById("theme-toggle");
+const clearChatButton = document.getElementById("clear-chat");
+
+const THEME_KEY = "chatbot-theme";
 
 const REPLIES = [
   { keywords: ["hello", "hi", "hey"], response: "Hey! How can I help you today?" },
@@ -9,12 +13,23 @@ const REPLIES = [
   { keywords: ["thanks", "thank you"], response: "You're welcome!" },
 ];
 
+function formatTime(date) {
+  return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
 function addMessage(text, sender) {
   const message = document.createElement("div");
   message.className = `message ${sender}`;
+
   const p = document.createElement("p");
   p.textContent = text;
   message.appendChild(p);
+
+  const timestamp = document.createElement("span");
+  timestamp.className = "timestamp";
+  timestamp.textContent = formatTime(new Date());
+  message.appendChild(timestamp);
+
   chatWindow.appendChild(message);
   chatWindow.scrollTop = chatWindow.scrollHeight;
   return message;
@@ -37,6 +52,11 @@ function getBotReply(userText) {
   return match ? match.response : "That's interesting! Tell me more.";
 }
 
+function resetChat() {
+  chatWindow.innerHTML = "";
+  addMessage("Hi there! I'm a simple demo chatbot. Ask me something.", "bot");
+}
+
 chatForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const text = chatInput.value.trim();
@@ -53,3 +73,21 @@ chatForm.addEventListener("submit", (event) => {
     addMessage(getBotReply(text), "bot");
   }, delay);
 });
+
+clearChatButton.addEventListener("click", resetChat);
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem(THEME_KEY, theme);
+}
+
+themeToggle.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  applyTheme(current === "dark" ? "light" : "dark");
+});
+
+const savedTheme = localStorage.getItem(THEME_KEY);
+const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+resetChat();
