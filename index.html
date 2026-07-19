@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="chat-card">
+    <header class="chat-header">
+      <div class="bot-avatar">AI</div>
+      <div>
+        <h1>Chat Assistant</h1>
+        <p class="status"><span class="status-dot"></span>Online</p>
+      </div>
+    </header>
+
+    <section id="chat-window" class="chat-window" aria-live="polite">
+      <div class="message bot">
+        <p>Hi there! I'm a simple demo chatbot. Ask me something.</p>
+      </div>
+    </section>
+
+    <form id="chat-form" class="chat-input-area">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="Type a message..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" aria-label="Send message">Send</button>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
